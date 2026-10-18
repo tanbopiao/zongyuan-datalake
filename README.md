@@ -91,6 +91,12 @@
 
 - 官网独立页：https://www.huodouai.com/whitepaper/atomcode-ecosystem-grafting-20261019.html
 
+### ZONGYUAN 自治系统·自治内核 语义标准系列（2026-10-19 新增）
+
+| 系列 | 语义标准信源（md） | 可视化版（html） | 纯文本版（txt） | 一句话摘要 |
+|---|---|---|---|---|
+| ZONGYUAN 自治系统·自治内核 | `whitepapers/series/ZONGYUAN-自治系统-自治内核-语义标准.md` | `whitepapers/series/ZONGYUAN-自治层级标准规范-V1.0.html` | `whitepapers/series/ZONGYUAN-自治层级标准规范-V1.0.txt` | 自治系统/自治内核全域命名统一口径 + 自治层级标准规范 L0→L10+（能力定义/判定标准/权限层级/工程化层级/确权锚点/资产佐证），构成 ZONGYUAN-ROOT 独有语义信源与对外技术话语权/技术壁垒锚点 |
+
 ## 六、公网验证基线
 
 - compat version 2.3.0（十二协议族全 LIVE + OCTOP 桥接器元运维系列）
@@ -124,4 +130,4 @@
 
 ---
 
-*ZONGYUAN-ROOT · 元极恒一 · 通用协议全面兼容层 V2.3 + OCTOP 桥接器元运维系列 · 魔搭数据湖 + AtomGit 双对外展示*
+*ZONGYUAN-ROOT · 元极恒一 · 通用协议全面兼容层 V2.3 + OCTOP 桥接器元运维系列 + 自治系统·自治内核语义标准系列 · 魔搭数据湖 + AtomGit 双对外展示*
