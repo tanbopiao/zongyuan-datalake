@@ -1,3 +1,0 @@
-  "provider": "ark",
-  "reason": "HTTP Error 403: Forbidden"
-}
