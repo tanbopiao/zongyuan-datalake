@@ -103,7 +103,7 @@
 |---|---|---|---|---|
 | 下一步最高价值规划 | **ZONGYUAN 下一步最高价值规划技术白皮书 V1.0** | `whitepapers/series/ZONGYUAN-下一步最高价值规划-V1.0.html` | `whitepapers/series/ZONGYUAN-下一步最高价值规划-V1.0.txt` | ZR 技术工程全链路闭环后从内部闭环转向对外价值跃迁的战略路线图：V2 标准认证话语权（AI 自治成熟度评估 L0-L10+ 类 CMMI + AI 内容可信度 purity 评分，成本最低·最快出圈·推荐先做）→ V1 生态开放商业化（A2A 联邦网络第三方节点开放接入 + OCTOP 自治系统产品化，长期价值最大·建议并行）→ V3 量子安全差异化（QKD+PQC 量子密信联动建桥，政务/军警/金融高敏，差异化最强·可选），横切数据/信源资产化，推荐路径 V2→V1→V3 |
 
-- 官网独立页（占位 URL，待部署后核对 HTTP 200）：https://www.huodouai.com/whitepaper/zongyuan-next-step-roadmap.html
+- 官网独立页：https://www.huodouai.com/whitepaper/zongyuan-next-step-roadmap.html（已部署，HTTP 200）
 
 ## 六、公网验证基线
 
