@@ -75,6 +75,8 @@
    断联自动切换: 云端失联 → OCTOP 端接管 → 复联回灌真值
 ```
 
+- 官网已集成：技术白皮书库 85 卡，独立页 https://www.huodouai.com/whitepaper/octop-bridge-metaops-whitepaper.html（HTTP 200）
+
 ## 六、公网验证基线
 
 - compat version 2.3.0（十二协议族全 LIVE + OCTOP 桥接器元运维系列）
