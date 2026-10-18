@@ -80,7 +80,16 @@ body{background:#0a0a0f;color:#e8e8f0;font-family:"Noto Sans SC",system-ui,sans-
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<!-- ECharts同域加载(国内可达)，jsdelivr作为回退 -->
+<script src="echarts.min.js"></script>
+<script>
+// 同域ECharts主加载；如失败再动态注入jsdelivr（不用document.write，避免重建文档）
+if (typeof echarts === 'undefined') {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js';
+  document.head.appendChild(s);
+}
+</script>
 <script>
 // ===== 架构数据定义 =====
 const LAYER_COLORS = {
@@ -174,8 +183,34 @@ function renderChart() {
   const visibleIds = new Set(visibleNodes.map(n=>n.id));
   const visibleLinks = linksData.filter(l => visibleIds.has(l.source) && visibleIds.has(l.target));
 
-  document.getElementById('statNodes').textContent = visibleNodes.length;
-  document.getElementById('statLinks').textContent = visibleLinks.length;
+  const elNodes = document.getElementById('statNodes');
+  const elLinks = document.getElementById('statLinks');
+  if (elNodes) elNodes.textContent = visibleNodes.length;
+  if (elLinks) elLinks.textContent = visibleLinks.length;
+
+  // ===== 静态分层布局：按层级放射状分配坐标，不依赖force动画，保证任何环境可见 =====
+  const LAYER_RADIUS = { 'ROOT': 0, 'L0': 150, 'L1': 300, 'L2': 460, 'L3': 620, 'L4': 780, 'L5': 940 };
+  const layerNodes = {};
+  visibleNodes.forEach(n => {
+    const key = n.id === 'ROOT' ? 'ROOT' : (n.layer || 'L0');
+    (layerNodes[key] = layerNodes[key] || []).push(n);
+  });
+  const CHART_W = 1580, CHART_H = 940;
+  const CX = CHART_W / 2, CY = CHART_H / 2;
+  function assignStaticCoords(n) {
+    const key = n.id === 'ROOT' ? 'ROOT' : (n.layer || 'L0');
+    const list = layerNodes[key] || [n];
+    const idx = list.indexOf(n);
+    const total = list.length;
+    const radius = LAYER_RADIUS[key] || 200;
+    if (key === 'ROOT') return {x: CX, y: CY};
+    const baseAngle = -Math.PI / 2;
+    const angle = baseAngle + (idx / total) * Math.PI * 2;
+    return {
+      x: CX + Math.cos(angle) * radius,
+      y: CY + Math.sin(angle) * radius * 0.82
+    };
+  }
 
   const option = {
     backgroundColor: 'transparent',
@@ -197,39 +232,39 @@ function renderChart() {
     },
     series: [{
       type: 'graph',
-      layout: 'force',
-      data: visibleNodes.map(n => ({
-        id: n.id,
-        name: n.name,
-        layer: n.layer,
-        path: n.path,
-        desc: n.desc,
-        status: n.status,
-        children: n.children,
-        symbolSize: n.id === 'ROOT' ? 50 : (n.children ? 32 : 20),
-        itemStyle: {
-          color: LAYER_COLORS[n.layer],
-          borderColor: getStatusColor(n.status),
-          borderWidth: n.status === 'ACTIVE' || n.status === 'ONLINE' ? 2 : 1,
-          shadowBlur: 10,
-          shadowColor: LAYER_COLORS[n.layer] + '60'
-        },
-        label: {
-          show: true,
-          position: 'bottom',
-          fontSize: n.id === 'ROOT' ? 14 : 11,
-          color: '#ccc',
-          formatter: n.name.length > 8 ? n.name.substring(0,7)+'…' : n.name
-        },
-        force: {repulsion: 200, edgeLength: [60, 120], gravity: 0.08}
-      })),
+      layout: 'none',
+      data: visibleNodes.map(n => {
+        const c = assignStaticCoords(n);
+        return {
+          id: n.id, name: n.name, layer: n.layer, path: n.path,
+          desc: n.desc, status: n.status, children: n.children,
+          x: c.x, y: c.y,
+          symbolSize: n.id === 'ROOT' ? 55 : (n.children ? 30 : 18),
+          itemStyle: {
+            color: LAYER_COLORS[n.layer],
+            borderColor: getStatusColor(n.status),
+            borderWidth: n.status === 'ACTIVE' || n.status === 'ONLINE' ? 2 : 1,
+            shadowBlur: 12,
+            shadowColor: LAYER_COLORS[n.layer] + '70'
+          },
+          label: {
+            show: true,
+            position: 'bottom',
+            fontSize: n.id === 'ROOT' ? 15 : 11,
+            color: '#d5d5e0',
+            formatter: n.name.length > 9 ? n.name.substring(0,8)+'…' : n.name
+          }
+        };
+      }),
       links: visibleLinks.map(l => ({
         source: l.source, target: l.target,
-        lineStyle: {color: 'rgba(212,175,55,.25)', width: 1, curveness: 0.1}
+        lineStyle: {color: 'rgba(212,175,55,.3)', width: 1.2, curveness: 0.15}
       })),
       roam: true,
       draggable: true,
       focusNodeAdjacency: true,
+      animationDurationUpdate: 300,
+      animationDuration: 300,
       emphasis: {
         focus: 'adjacency',
         lineStyle: {width: 3, color: '#d4af37'},
@@ -238,6 +273,7 @@ function renderChart() {
     }]
   };
   chart.setOption(option, true);
+  chart.resize();
 }
 
 function isAncestorExpanded(nodeId) {
@@ -411,5 +447,5 @@ function updateNodeStatuses(cloudOnline) {
 fetchHeartbeat();
 setInterval(fetchHeartbeat, 60000);
 </script>
-</body>
+<div style="text-align:center;padding:20px;font-size:11px;color:#666;border-top:1px solid #333"><a href="/" style="color:#888;margin:0 6px">主页</a>·<a href="/pipeline.html" style="color:#888;margin:0 6px">流水线</a>·<a href="/products.html" style="color:#888;margin:0 6px">产品</a>·<a href="/status.html" style="color:#888;margin:0 6px">状态</a></div></body>
 </html>
