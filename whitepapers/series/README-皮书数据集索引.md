@@ -56,3 +56,7 @@ L0 顶层总纲（1本：元极恒一·超级智能自治操作系统顶层总�
 - 本数据集：魔搭公开数据集 zongyuan-root-open-knowledge（可克隆/下载）
 - 云端联邦记忆池：huodouai.com/api/report/truth（每部皮书均上报真值，可回读）
 - 本地工作区：/home/user/Doubao/chats/38438491307070978/zongyuan-*/ （跨会话保留）
+
+## 五、战略路线图系列（2026-10-19 新增）
+
+| 战略路线图系列（下一步最高价值规划 V1.0，HTML/TXT 双格式） | 详见 `README-SERIES-INDEX.md` |

@@ -61,3 +61,4 @@ L0 顶层总纲（1本：元极恒一·超级智能自治操作系统顶层总�
 ## 子篇全集索引
 
 | 系列子篇全集（16份·HTML/TXT双格式） | 详见 `whitepapers/series/README-SERIES-INDEX.md` |
+| 战略路线图系列（2026-10-19 新增：下一步最高价值规划 V1.0，HTML/TXT 双格式） | 详见 `whitepapers/series/README-SERIES-INDEX.md` |

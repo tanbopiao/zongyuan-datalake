@@ -97,6 +97,14 @@
 |---|---|---|---|---|
 | ZONGYUAN 自治系统·自治内核 | `whitepapers/series/ZONGYUAN-自治系统-自治内核-语义标准.md` | `whitepapers/series/ZONGYUAN-自治层级标准规范-V1.0.html` | `whitepapers/series/ZONGYUAN-自治层级标准规范-V1.0.txt` | 自治系统/自治内核全域命名统一口径 + 自治层级标准规范 L0→L10+（能力定义/判定标准/权限层级/工程化层级/确权锚点/资产佐证），构成 ZONGYUAN-ROOT 独有语义信源与对外技术话语权/技术壁垒锚点 |
 
+### 下一步最高价值规划系列（2026-10-19 新增）
+
+| 系列 | 技术白皮书 | 可视化版 | 纯文本版 | 一句话摘要 |
+|---|---|---|---|---|
+| 下一步最高价值规划 | **ZONGYUAN 下一步最高价值规划技术白皮书 V1.0** | `whitepapers/series/ZONGYUAN-下一步最高价值规划-V1.0.html` | `whitepapers/series/ZONGYUAN-下一步最高价值规划-V1.0.txt` | ZR 技术工程全链路闭环后从内部闭环转向对外价值跃迁的战略路线图：V2 标准认证话语权（AI 自治成熟度评估 L0-L10+ 类 CMMI + AI 内容可信度 purity 评分，成本最低·最快出圈·推荐先做）→ V1 生态开放商业化（A2A 联邦网络第三方节点开放接入 + OCTOP 自治系统产品化，长期价值最大·建议并行）→ V3 量子安全差异化（QKD+PQC 量子密信联动建桥，政务/军警/金融高敏，差异化最强·可选），横切数据/信源资产化，推荐路径 V2→V1→V3 |
+
+- 官网独立页（占位 URL，待部署后核对 HTTP 200）：https://www.huodouai.com/whitepaper/zongyuan-next-step-roadmap.html
+
 ## 六、公网验证基线
 
 - compat version 2.3.0（十二协议族全 LIVE + OCTOP 桥接器元运维系列）
