@@ -35,7 +35,11 @@ body{background:#0a0a0f;color:#e8e8f0;font-family:"Noto Sans SC",system-ui,sans-
 .stats-bar .num{color:#d4af37;font-size:16px;font-weight:700}
 .hint{position:absolute;top:16px;left:16px;background:rgba(18,18,26,.85);border:1px solid rgba(212,175,55,.15);border-radius:8px;padding:8px 14px;font-size:11px;color:#666;z-index:10}
 .hint .gold{color:#d4af37}
-@media(max-width:900px){.detail-panel{display:none}.search-box input{width:140px}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,170,74,.5)}70%{box-shadow:0 0 0 10px rgba(74,170,74,0)}100%{box-shadow:0 0 0 0 rgba(74,170,74,0)}}
+.heartbeat-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:#888;margin-left:6px}
+.heartbeat-dot{width:8px;height:8px;border-radius:50%;background:#4a4;animation:pulse 2s infinite}
+.heartbeat-dot.offline{background:#555;animation:none}
+@media(max-width:900px){.detail-panel{display:none}.search-box input{width:140px}.legend{display:none}}
 </style>
 </head>
 <body>
@@ -43,6 +47,10 @@ body{background:#0a0a0f;color:#e8e8f0;font-family:"Noto Sans SC",system-ui,sans-
 <div class="topbar">
   <h1>⚡ ZONGYUAN-ROOT 交互式架构拓扑</h1>
   <span class="anchor">Ω₀⊂⊙∞⊂Ω | DID-BR-000002</span>
+  <div class="heartbeat-bar" id="heartbeatBar">
+    <span class="heartbeat-dot" id="hbDot"></span>
+    <span id="hbText">心跳连接中...</span>
+  </div>
   <div class="legend">
     <span><span class="dot" style="background:#d4af37"></span>L0权威根</span>
     <span><span class="dot" style="background:#7ec8e3"></span>L1锚点</span>
@@ -341,6 +349,67 @@ window.addEventListener('resize', () => chart.resize());
 // 初始渲染
 renderChart();
 setTimeout(() => showDetail(nodesData.find(n => n.id === 'ROOT')), 500);
+
+// ===== 实时心跳系统 =====
+const HEARTBEAT_API = 'https://www.huodouai.com/api/truths/';
+let lastHeartbeatTs = 0;
+let heartbeatFailCount = 0;
+
+async function fetchHeartbeat() {
+  try {
+    const resp = await fetch(HEARTBEAT_API, {method: 'GET', mode: 'cors'});
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    // 解析最新真值时间戳
+    const latest = data.latest || data.truths?.[0] || data;
+    const ts = latest.timestamp || latest.ts || latest.created_at || Date.now()/1000;
+    const count = data.truth_count || data.count || (data.truths?.length) || '?';
+    lastHeartbeatTs = ts;
+    heartbeatFailCount = 0;
+    updateHeartbeatUI(true, count, ts);
+    updateNodeStatuses(true);
+  } catch(e) {
+    heartbeatFailCount++;
+    updateHeartbeatUI(false, null, null);
+    updateNodeStatuses(false);
+  }
+}
+
+function updateHeartbeatUI(online, count, ts) {
+  const dot = document.getElementById('hbDot');
+  const text = document.getElementById('hbText');
+  if(online) {
+    dot.className = 'heartbeat-dot';
+    const time = ts ? new Date(ts*1000).toLocaleTimeString('zh-CN') : new Date().toLocaleTimeString('zh-CN');
+    text.innerHTML = `云端在线 · 真值<span style="color:#d4af37">${count}</span> · ${time}`;
+  } else {
+    dot.className = 'heartbeat-dot offline';
+    text.textContent = `云端离线(重试${heartbeatFailCount}) · 降级静态展示`;
+  }
+}
+
+function updateNodeStatuses(cloudOnline) {
+  // 根据云端状态动态更新节点
+  const statusMap = {
+    'L3': cloudOnline ? 'ONLINE' : 'OFFLINE',
+    'L3-api': cloudOnline ? 'ONLINE' : 'OFFLINE',
+    'L3-gallery': cloudOnline ? 'ONLINE' : 'OFFLINE',
+    'L3-a2a': cloudOnline ? 'ONLINE' : 'OFFLINE',
+    'L3-arch': 'ONLINE'
+  };
+  let changed = false;
+  nodesData.forEach(n => {
+    if(statusMap[n.id] && n.status !== statusMap[n.id]) {
+      n.status = statusMap[n.id];
+      changed = true;
+    }
+  });
+  if(changed) renderChart();
+}
+
+// 启动心跳：立即执行一次，之后每60秒轮询
+fetchHeartbeat();
+setInterval(fetchHeartbeat, 60000);
 </script>
 </body>
 </html>
