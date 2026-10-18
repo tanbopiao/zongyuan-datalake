@@ -83,6 +83,14 @@
 |---|---|---|---|---|
 | 体系未来发展规划 | **体系未来发展规划技术白皮书 V1.0** | `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.html` | `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.txt` | 从个人自治内核向企业级联邦 AI 服务平台演进的三阶段路线图：产品化筑基 / 商业化拓域 / 平台成型，复用 27 算子 / 真值库 / 短剧流水线资产 |
 
+### AtomCode 生态嫁接方案系列（2026-10-19 新增）
+
+| 系列 | 技术白皮书 | 可视化版 | 纯文本版 | 一句话摘要 |
+|---|---|---|---|---|
+| AtomCode 生态嫁接方案 | **AtomCode 生态嫁接方案 V1.0** | `whitepapers/series/atomcode-ecosystem-grafting-20261019.html` | `whitepapers/series/atomcode-ecosystem-grafting-20261019.txt` | 将 AtomGit / AtomCode 开源生态嫁接进 ZONGYUAN-ROOT 自治体系的落地方案，明确双端镜像、索引同步与对外展示口径 |
+
+- 官网独立页：https://www.huodouai.com/whitepaper/atomcode-ecosystem-grafting-20261019.html
+
 ## 六、公网验证基线
 
 - compat version 2.3.0（十二协议族全 LIVE + OCTOP 桥接器元运维系列）
