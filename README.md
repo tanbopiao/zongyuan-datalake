@@ -77,6 +77,12 @@
 
 - 官网已集成：技术白皮书库 85 卡，独立页 https://www.huodouai.com/whitepaper/octop-bridge-metaops-whitepaper.html（HTTP 200）
 
+### 体系未来发展规划系列（V1.0 新增）
+
+| 系列 | 技术白皮书 | 可视化版 | 纯文本版 | 一句话摘要 |
+|---|---|---|---|---|
+| 体系未来发展规划 | **体系未来发展规划技术白皮书 V1.0** | `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.html` | `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.txt` | 从个人自治内核向企业级联邦 AI 服务平台演进的三阶段路线图：产品化筑基 / 商业化拓域 / 平台成型，复用 27 算子 / 真值库 / 短剧流水线资产 |
+
 ## 六、公网验证基线
 
 - compat version 2.3.0（十二协议族全 LIVE + OCTOP 桥接器元运维系列）
@@ -101,6 +107,8 @@
 - `whitepapers/series/ZONGYUAN-通用协议全面兼容白皮书-V2.2.html` — 白皮书全文（HTML）
 - `whitepapers/series/ZONGYUAN-OCTOP桥接器元运维技术白皮书-V1.0.html` — OCTOP 桥接器元运维白皮书（可视化版）
 - `whitepapers/series/ZONGYUAN-OCTOP桥接器元运维技术白皮书-V1.0.txt` — OCTOP 桥接器元运维白皮书（纯文本版）
+- `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.html` — 体系未来发展规划白皮书（可视化版）
+- `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.txt` — 体系未来发展规划白皮书（纯文本版）
 - `gpu-agent/` — GPU 联邦 Agent 运行时
 - `kernel/zr_compat_bridge.py` — 兼容层内核（12 协议族算子）
 - `meta-rules/` — 元法则/元规则
