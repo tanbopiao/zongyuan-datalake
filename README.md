@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Ω₀⊂⊙∞⊂Ω ZONGYUAN-ROOT 通用协议全面兼容 · 十二协议族全景（V2.3）
+=======
+# Ω₀⊂⊙∞⊂Ω ZONGYUAN-ROOT 通用协议全面兼容 · 十二协议族全景（V2.2）
+>>>>>>> gitee/master
 
 > **生产级多智能体联邦自治操作系统**——一套协议层，把 Agent / 模型 / 工具 / GPU 全部标准化接入。不拼参数，拼系统架构。
 >
@@ -12,12 +16,20 @@
 |---|---|
 | **12** | 十二协议族全 LIVE（OpenAI 兼容 → OTel → SLIM/MLS → A2A → MCP → DPoP → Flower → OAuth2/OIDC → SSE/WebSocket …） |
 | **4/4** | 四协议联邦组合流单请求闭环（DPoP→A2A→MCP→SLIM）全部环节通过 |
+<<<<<<< HEAD
 | **12 代** | 深化版本链 V1.0→V2.3，每代公网实测 |
 | **LIVE** | 全部关键端点公网可访问、可验证 |
 | **1.5B** | 本地小模型 + 强编排，低成本跑通生产级自治流水线 |
 | **2 / 16022** | OCTOP↔ZONGYUAN-ROOT A2A 双通道联邦（轨道1同源直写+轨道2外源入队）；心跳v2 云端主备双通、断联自动切换，云端 truth_count 达 16022 |
 
 ## 二、十二协议族全景（V2.3）
+=======
+| **12 代** | 深化版本链 V1.0→V2.2，每代公网实测 |
+| **LIVE** | 全部关键端点公网可访问、可验证 |
+| **1.5B** | 本地小模型 + 强编排，低成本跑通生产级自治流水线 |
+
+## 二、十二协议族全景（V2.2）
+>>>>>>> gitee/master
 
 | # | 协议族 | 标准/语义 | 端点 | 状态 |
 |---|---|---|---|---|
@@ -61,6 +73,7 @@
    产出: MLS AES-256-GCM 加密 | 审计: runs 落盘可回溯
 ```
 
+<<<<<<< HEAD
 ## 五、OCTOP 桥接器元运维系列（V2.3 新增）
 
 | 系列 | 技术白皮书 | 可视化版 | 纯文本版 | 一句话摘要 |
@@ -113,6 +126,15 @@
 - OCTOP 双通道联邦端到端真值回读命中、云端 truth_count = 16022
 
 ## 七、对外入口矩阵
+=======
+## 五、公网验证基线
+
+- compat version 2.2.0（十二协议族全 LIVE）
+- 组合流 4/4 环节 passed、未授权调用 401 拦截、jkt 不匹配 401、吊销后 401
+- 全量自检 PASS、L1 巡检基线收敛
+
+## 六、对外入口矩阵
+>>>>>>> gitee/master
 
 | 入口 | 地址 |
 |---|---|
@@ -123,6 +145,7 @@
 | AtomGit 镜像 | https://atomgit.com/zongyuangen/ZONGYUAN-SHARED-DATALAKE |
 | 兼容层源码（kernel） | `kernel/zr_compat_bridge.py`（本仓库内） |
 
+<<<<<<< HEAD
 ## 八、仓库导航
 
 - `whitepapers/series/ZONGYUAN-通用协议全面兼容白皮书-V2.2.md` — 白皮书全文（MD）
@@ -131,6 +154,12 @@
 - `whitepapers/series/ZONGYUAN-OCTOP桥接器元运维技术白皮书-V1.0.txt` — OCTOP 桥接器元运维白皮书（纯文本版）
 - `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.html` — 体系未来发展规划白皮书（可视化版）
 - `whitepapers/series/ZONGYUAN-体系未来发展规划技术白皮书-V1.0.txt` — 体系未来发展规划白皮书（纯文本版）
+=======
+## 七、仓库导航
+
+- `whitepapers/series/ZONGYUAN-通用协议全面兼容白皮书-V2.2.md` — 白皮书全文（MD）
+- `whitepapers/series/ZONGYUAN-通用协议全面兼容白皮书-V2.2.html` — 白皮书全文（HTML）
+>>>>>>> gitee/master
 - `gpu-agent/` — GPU 联邦 Agent 运行时
 - `kernel/zr_compat_bridge.py` — 兼容层内核（12 协议族算子）
 - `meta-rules/` — 元法则/元规则
@@ -138,4 +167,8 @@
 
 ---
 
+<<<<<<< HEAD
 *ZONGYUAN-ROOT · 元极恒一 · 通用协议全面兼容层 V2.3 + OCTOP 桥接器元运维系列 + 自治系统·自治内核语义标准系列 · 魔搭数据湖 + AtomGit 双对外展示*
+=======
+*ZONGYUAN-ROOT · 元极恒一 · 通用协议全面兼容层 V2.2 · 魔搭数据湖 + AtomGit 双对外展示*
+>>>>>>> gitee/master
