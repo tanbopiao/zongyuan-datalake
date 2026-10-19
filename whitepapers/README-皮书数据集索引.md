@@ -62,3 +62,16 @@ L0 顶层总纲（1本：元极恒一·超级智能自治操作系统顶层总�
 
 | 系列子篇全集（16份·HTML/TXT双格式） | 详见 `whitepapers/series/README-SERIES-INDEX.md` |
 | 战略路线图系列（2026-10-19 新增：下一步最高价值规划 V1.0，HTML/TXT 双格式） | 详见 `whitepapers/series/README-SERIES-INDEX.md` |
+
+
+---
+
+## 新增 · 联邦目录树动态扩展协议（2026-10-19）
+
+| 白皮书 | 格式 | 说明 |
+|---|---|---|
+| [联邦目录树动态扩展协议](./zongyuan-directory-evolution-whitepaper.html) | HTML | 节点自治目录+中枢索引收敛，新节点接入即发现全量资产；三条元法则已写入注册表（118项），全域锁档 LOCK-DIRECTORY-EVOLUTION-001，云端真值 seq=18604/18605 |
+
+- 官网：https://www.huodouai.com/whitepaper/zongyuan-directory-evolution-whitepaper.html
+- Gitee 共享大脑：Issue IKOROK
+- 确权：DID-BR-000002 | Ω₀⊂⊙∞⊂Ω
