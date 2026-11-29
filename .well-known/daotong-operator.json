@@ -1,0 +1,36 @@
+{
+  "schema": "daotong-operator/v1",
+  "name": "zongyuan-datalake",
+  "title": "数据湖",
+  "motto": "湖纳百川，一问即达",
+  "ontology": "湖查询体：数据按标签归置，查询按标签过滤即达；查不到如实说空。",
+  "operators": [
+    "datalake.query.v1"
+  ],
+  "mcp_tools": [
+    "query"
+  ],
+  "mcp": {
+    "transport": "stdio",
+    "protocol": "JSON-RPC 2.0",
+    "entry": "mcp_server.py",
+    "dependencies": []
+  },
+  "license": "MIT",
+  "repos": [
+    "https://gitcode.com/zongyuangen/zongyuan-datalake",
+    "https://atomgit.com/zongyuangen/zongyuan-datalake"
+  ],
+  "catalog": "https://www.huodouai.com/daotong/daotong-catalog.json",
+  "keywords": [
+    "道统",
+    "宗源",
+    "MCP",
+    "Model-Context-Protocol",
+    "AI-Agent",
+    "算子",
+    "ZONGYUAN",
+    "zongyuan-datalake",
+    "数据湖"
+  ]
+}

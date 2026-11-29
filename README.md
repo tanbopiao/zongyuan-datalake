@@ -23,3 +23,18 @@ tests/test_core.py
 ```
 python3 mcp_server.py（stdio）
 ```
+
+---
+
+<!-- daotong-oss -->
+## Open Source · 开源信息
+
+**English**: 数据湖 (zongyuan-datalake) — part of the ZONGYUAN Daotong operator suite. 湖查询体：数据按标签归置，查询按标签过滤即达；查不到如实说空。 Ships with a zero-dependency MCP server (stdio JSON-RPC 2.0).
+
+- **License / 许可证**: MIT
+- **快速开始 / Quick Start**: `python3 mcp_server.py`（MCP stdio：initialize → tools/list → tools/call，无外部依赖）
+- **算子 / Operators**: `datalake.query.v1`
+- **MCP 工具 / Tools**: `query`
+- **关键词 / Keywords**: 道统、宗源、MCP、Model-Context-Protocol、AI-Agent、算子、ZONGYUAN、zongyuan-datalake、数据湖
+- **总目录 / Catalog**: https://www.huodouai.com/daotong/ ｜ [机器可读目录](https://www.huodouai.com/daotong/daotong-catalog.json) ｜ [Agent 入口](https://www.huodouai.com/daotong/llms.txt)
+- **仓库 / Repos**: https://gitcode.com/zongyuangen/zongyuan-datalake · https://atomgit.com/zongyuangen/zongyuan-datalake
