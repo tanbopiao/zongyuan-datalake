@@ -4,6 +4,7 @@
 
 ## 逻辑本体
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 湖查询体：湖内数据按标签归置，查询按标签过滤即达；查不到如实说空，不造数。
 
 ## 架构
@@ -47,3 +48,15 @@ python3 mcp_server.py（stdio）
 
 <p align="center">🧩 <a href="https://www.modelscope.cn/profile/zongyuanroot">魔搭 · ModelScope 作品页</a></p>
 <!-- PORTAL:END -->
+
+
+## FAQ
+
+**What is zongyuan-datalake?**
+zongyuan-datalake 数据湖 · zongyuan-datalak (zongyuan-datalake) — 湖查询体：湖内数据按标签归置，查询按标签过滤即达；查不到如实说空，不造数。. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.
